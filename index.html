@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسکنر کارت بانکی واقعی</title>
+    <style>
+        body { font-family: 'B Homa', 'B Zar', sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); background-color: #fff; }
+        #video-container { position: relative; margin-bottom: 20px; }
+        #video { width: 100%; height: auto; border: 2px solid #ccc; border-radius: 8px; }
+        #overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 85%; height: 35%; border: 2px dashed #007BFF; border-radius: 10px; }
+        #canvas-container { display: none; } /* کانواس را مخفی می‌کنیم */
+        #result-form { margin-top: 20px; text-align: right; }
+        #result-form input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        #status-message { margin-top: 15px; font-weight: bold; color: #555; }
+    </style>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5.0.0/dist/tesseract.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/card-validator/dist/index.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>اسکنر کارت بانکی</h1>
+        <div id="video-container">
+            <video id="video" autoplay muted></video>
+            <div id="overlay"></div>
+        </div>
+        <div id="canvas-container">
+            <canvas id="canvas"></canvas>
+        </div>
+        <div id="result-form">
+            <input type="text" id="cardNumber" placeholder="شماره کارت">
+            <input type="text" id="expiryDate" placeholder="تاریخ انقضا (MM/YY)">
+            <input type="text" id="cardHolderName" placeholder="نام دارنده کارت (اختیاری)">
+        </div>
+        <p id="status-message">لطفا دوربین را روبروی کارت بگیرید...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
